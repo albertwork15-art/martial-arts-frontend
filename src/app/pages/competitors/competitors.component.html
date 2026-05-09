@@ -1,0 +1,75 @@
+<div class="glass-panel rounded-xl overflow-hidden animate-fade-in">
+  <!-- Header & Search -->
+  <div class="p-6 border-b border-slate-700/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 relative overflow-hidden">
+    <!-- Subtle glow background -->
+    <div class="absolute -left-10 -top-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl"></div>
+
+    <h2 class="text-2xl font-extrabold text-white flex items-center gap-3 relative z-10">
+      <div class="relative flex h-3.5 w-3.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,1)]"></span>
+      </div>
+      Registered Competitors
+    </h2>
+    
+    <div class="relative w-full sm:w-80 group z-10">
+      <input type="text" placeholder="Search fighters, academies..." 
+        class="w-full bg-slate-900/80 text-white border border-slate-600 rounded-lg pl-11 pr-4 py-2.5 text-sm 
+        focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/50 focus:bg-slate-800 transition-all duration-300 placeholder-slate-500 shadow-inner">
+      <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3 group-focus-within:text-emerald-400 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-slate-800/30 text-slate-400 text-xs font-bold uppercase tracking-widest border-b border-slate-700/50">
+          <th class="px-6 py-4">Competitor</th>
+          <th class="px-6 py-4">Academy</th>
+          <th class="px-6 py-4">Weight Class</th>
+          <th class="px-6 py-4">Belt Rank</th>
+          <th class="px-6 py-4">Status</th>
+          <th class="px-6 py-4 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-700/30">
+        <tr *ngFor="let competitor of competitors" class="hover:bg-slate-800/60 transition-all duration-300 group">
+          <td class="px-6 py-4">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-slate-700 to-slate-800 border border-slate-600 flex items-center justify-center text-white font-bold text-sm shadow-sm group-hover:border-emerald-500/50 group-hover:shadow-[0_0_10px_rgba(16,185,129,0.2)] transition-all duration-300">
+                {{competitor.name.charAt(0)}}
+              </div>
+              <div>
+                <span class="text-white font-semibold text-sm group-hover:text-emerald-400 transition-colors block">{{competitor.name}}</span>
+                <span class="text-xs text-slate-500">ID: #{{(competitor.name.length * 1024).toString(16).substring(0, 4).toUpperCase()}}</span>
+              </div>
+            </div>
+          </td>
+          <td class="px-6 py-4 text-sm text-slate-300 font-medium">{{competitor.academy}}</td>
+          <td class="px-6 py-4 text-sm text-slate-300">{{competitor.weight}}</td>
+          <td class="px-6 py-4">
+            <span class="px-3 py-1.5 text-[11px] font-bold tracking-wider rounded-md border shadow-sm" [ngClass]="getBeltColor(competitor.belt)">
+              {{competitor.belt}}
+            </span>
+          </td>
+          <td class="px-6 py-4">
+            <span class="px-3 py-1.5 text-[11px] font-bold tracking-wider rounded-md border flex items-center gap-2 w-max shadow-sm" [ngClass]="getStatusClass(competitor.status)">
+              <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
+              {{competitor.status}}
+            </span>
+          </td>
+          <td class="px-6 py-4 text-right">
+            <button class="p-2 text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/50">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

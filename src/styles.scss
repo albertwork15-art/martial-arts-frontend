@@ -1,1 +1,43 @@
-/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-dark-bg text-white antialiased;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.04), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.04), transparent 25%);
+  }
+
+  /* Custom Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full border-2 border-solid border-dark-bg transition-colors;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-500;
+  }
+}
+
+@layer utilities {
+  .neon-text {
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  }
+  .neon-border {
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.2) inset, 0 0 10px rgba(16, 185, 129, 0.2);
+  }
+  .glass-panel {
+    @apply bg-slate-900/60 backdrop-blur-xl border border-slate-700/50 shadow-glass;
+  }
+}
